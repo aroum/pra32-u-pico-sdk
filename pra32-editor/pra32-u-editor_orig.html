@@ -428,9 +428,9 @@ function restoreControllers() {
 function onChangeTranspose(value) {
   document.getElementById("inputTranspose").value = parseInt(value);
   if (value >= 0) {
-    document.getElementById("spanTranspose").innerHTML = "+" + String(value);
+    document.getElementById("spanTranspose").textContent = "+" + String(value);
   } else {
-    document.getElementById("spanTranspose").innerHTML = value;
+    document.getElementById("spanTranspose").textContent = value;
   }
   localStorage.setItem("keyTranspose", value);
   transpose = parseInt(value);
@@ -837,11 +837,11 @@ function updateDisplayOfControl(number, value) {
     break;
   }
 
-  document.getElementById("span" + controlNumberToStringMap.get(number)).innerHTML = value;
+  document.getElementById("span" + controlNumberToStringMap.get(number)).textContent = value;
   if (String(value) != dispValue) {
-    document.getElementById("span2" + controlNumberToStringMap.get(number)).innerHTML = "[" + dispValue + "]";
+    document.getElementById("span2" + controlNumberToStringMap.get(number)).textContent = "[" + dispValue + "]";
   } else {
-    document.getElementById("span2" + controlNumberToStringMap.get(number)).innerHTML = "";
+    document.getElementById("span2" + controlNumberToStringMap.get(number)).textContent = "";
   }
 
   localStorage.setItem("key" + controlNumberToStringMap.get(number), value);
